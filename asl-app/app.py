@@ -107,7 +107,6 @@ def predict():
             top3 = [{"label": lbl, "confidence": conf} for lbl, conf in preds[:3]]
         else:
             rgb = cv2.cvtColor(det["crop"], cv2.COLOR_BGR2RGB)
-            cv2.imwrite("debug_crop.jpg", det["crop"])
             x = STATE["tf"](Image.fromarray(rgb)).unsqueeze(0).to(STATE["device"])
             with torch.inference_mode():
                 probs = torch.softmax(STATE["model"](x), dim=1)[0].cpu()
